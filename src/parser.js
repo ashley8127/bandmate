@@ -436,8 +436,8 @@
           mode = 'options';
           continue;
         }
-        if (mode === 'options' && option && activeQuestion.type === TYPES.MCQ) {
-          activeQuestion.options.push(option);
+        if (mode === 'options' && activeQuestion.type === TYPES.MCQ && activeQuestion.options.length > 0) {
+          activeQuestion.options[activeQuestion.options.length - 1].text += ' ' + line;
           continue;
         }
         activeQuestion.promptParts.push(line);

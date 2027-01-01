@@ -1,0 +1,60 @@
+.bmws{--ink:#22301f;--mut:#68755f;--line:#d8dfcf;--paper:#fffdf6;--moss:#4c6b3c;--moss2:#eef3e4;--warn:#b3261e;--amber:#9a6a00;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f4f6ec;min-height:100%;box-sizing:border-box}
+.bmws *{box-sizing:border-box}
+.bmws-bar{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.bmws-bar h2{margin:0;font-size:18px}
+.bmws-tabs{display:flex;gap:6px}
+.bmws button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;color:var(--ink)}
+.bmws button:hover{border-color:var(--moss)}
+.bmws button.on{background:var(--moss);color:#fff;border-color:var(--moss)}
+.bmws button.primary{background:var(--moss);color:#fff;border-color:var(--moss);font-weight:600}
+.bmws button:disabled{opacity:.45;cursor:default}
+.bmws-clock{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;margin-left:auto}
+.bmws-clock.low{color:var(--warn);animation:bmwsblink 1s steps(2) infinite}
+@keyframes bmwsblink{50%{opacity:.35}}
+.bmws-saved{color:var(--mut);font-size:12px}
+.bmws-main{padding:16px 18px 40px;max-width:1400px;margin:0 auto}
+.bmws-sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bmws-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.bmws-split{grid-template-columns:1fr}}
+.bmws-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.bmws-card h3{margin:0 0 8px;font-size:16px}
+.bmws-prompt{line-height:1.55;white-space:pre-wrap}
+.bmws-prompt table{border-collapse:collapse;margin:10px 0;font-size:14px}
+.bmws-prompt td,.bmws-prompt th{border:1px solid var(--line);padding:5px 10px;text-align:right}
+.bmws-prompt th{background:var(--moss2)}
+.bmws textarea{width:100%;font:inherit;line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;resize:vertical}
+.bmws-essay{min-height:380px;font-size:16px}
+.bmws-outline{min-height:90px;background:#fffef2}
+.bmws-meta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0;color:var(--mut);font-size:13px}
+.bmws-wc b{color:var(--ink)}
+.bmws-wc.short b{color:var(--warn)}
+.bmws-banner{border-radius:10px;padding:10px 14px;margin:10px 0;display:none;line-height:1.45}
+.bmws-banner.show{display:block}
+.bmws-banner.warn{background:#fdf0ec;border:1px solid #eec5bd;color:#7a1d15}
+.bmws-banner.info{background:var(--moss2);border:1px solid var(--line)}
+.bmws-result{margin-top:16px}
+.bmws-overall{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.bmws-band{font-size:40px;font-weight:800;color:var(--moss)}
+.bmws-src{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--moss2);border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+.bmws-src.off{background:#fdf3d8;color:var(--amber)}
+.bmws-crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.bmws-crit .bmws-card{padding:12px 14px}
+.bmws-crit .b{font-size:26px;font-weight:800;color:var(--moss)}
+.bmws-ev{font-style:italic;color:#44513c;background:var(--moss2);border-radius:8px;padding:7px 10px;margin:7px 0;font-size:13.5px;line-height:1.45}
+.bmws-fb{font-size:14px;line-height:1.5}
+.bmws-hl{white-space:pre-wrap;line-height:1.65;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.bmws-hl mark{background:#fbe3b8;border-bottom:2px solid #d99a1f;border-radius:2px;padding:0 1px}
+.bmws-issues{font-size:14px;line-height:1.6}
+.bmws-issues li{margin:4px 0}
+.bmws table.cmp{border-collapse:collapse;width:100%;margin-top:8px}
+.bmws table.cmp td,.bmws table.cmp th{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.bmws .up{color:var(--moss);font-weight:700}.bmws .down{color:var(--warn);font-weight:700}
+.bmws-cue{font-size:17px;line-height:1.6}
+.bmws-cue ul{margin:8px 0}
+.bmws-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.bmws-rec{color:var(--warn);font-weight:700}
+.bmws audio{width:100%;margin:8px 0}
+.bmws input[type=password],.bmws input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff}
+.bmws details{margin-top:12px}
+.bmws summary{cursor:pointer;font-weight:600}
+.bmws .note{color:var(--mut);font-size:13px;line-height:1.5}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandMate — Writing &amp; Speaking demo</title>
+<link rel="stylesheet" href="writing-speaking.css">
+<style>body{margin:0;background:#f4f6ec}</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="ai-grading.js"></script>
+<script src="writing-speaking.js"></script>
+<script>
+  // Standalone demo. ?kind=speaking opens Speaking directly, like the app shell does.
+  var kind = new URLSearchParams(location.search).get('kind');
+  var demoState = {};
+  window.BandMateWritingSpeaking.mount(document.getElementById('app'), {
+    kind: kind === 'speaking' || kind === 'writing' ? kind : undefined,
+    state: demoState,
+    save: function () { console.log('[demo] save', demoState); },
+    toast: function (msg) { console.log('[demo] toast:', msg); }
+  });
+</script>
+</body>
+</html>

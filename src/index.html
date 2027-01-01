@@ -33,13 +33,13 @@ if (window.BandMateEngine) {
       var qs = (test.questions || []).map(function (q) {
         var typeMap = { mcq: 'multiple_choice', tfng: 'true_false_not_given', ynng: 'yes_no_not_given', completion: 'gap_fill', matching: 'matching_information', short: 'short_answer' };
         var alts = String(q.answer == null ? '' : q.answer).split(/\s*\/\s*/).filter(Boolean);
-        return { id: q.id, number: q.number || q.id, answer: alts[0] || q.answer,
+        return { id: q.id, number: q.number || q.id, answer: q.answer,
           acceptedAnswers: q.acceptedAnswers || (alts.length > 1 ? alts : undefined),
           type: typeMap[q.type] || q.type,
           options: (q.options || []).map(function (o) { return { label: o.value, text: o.label }; }) };
       });
       var byNumber = {}; qs.forEach(function(q){ byNumber[q.number] = answers[q.id]; });
-      var key = {}; qs.forEach(function(q){ key[q.number] = q.acceptedAnswers || q.answer; });
+      var key = {}; qs.forEach(function(q){ key[q.number] = q.answer; });
       var r = window.BandMateEngine.gradeBlind({ questions: qs, answers: byNumber, answerKey: key });
       var wrongNums = r.wrong || [];
       var wrong = qs.filter(function(q){return wrongNums.indexOf(q.number)>=0;}).map(function(q){return q.id;});

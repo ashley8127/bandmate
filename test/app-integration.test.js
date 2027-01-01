@@ -70,7 +70,7 @@ test('tester BLOCK: demo Reading/Listening correct answers score full via adapte
   const ctx = w; // window === vm global
   vm.runInContext(fs2.readFileSync(path.join(root,'src/demo-data.js'),'utf8'), ctx);
   for (const t of w.BandMateDemo) {
-    const answers = {}; t.questions.forEach(q => answers[q.id] = q.answer);
+    const answers = {}; t.questions.forEach(q => answers[q.id] = String(q.answer).split(/\s*\/\s*/)[0]);
     const r = w.Engine.grade(t, answers);
     assert.equal(r.score, t.questions.length, t.id + ' wrong=' + JSON.stringify(r.wrong));
   }

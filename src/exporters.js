@@ -162,7 +162,7 @@
       }
       return front + '\t' + back + '\t' + (tags.length ? tags.join(' ') : 'bandmate');
     });
-    var text = '#separator:Tab\n#html:false\n#columns:Front\tBack\tTags\n#tags column:3\n' + rows.join('\n');
+    var text = rows.length ? '#separator:Tab\n#html:false\n#columns:Front\tBack\tTags\n#tags column:3\n' + rows.join('\n') : '';
 
     return {
       text: text,

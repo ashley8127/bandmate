@@ -144,7 +144,8 @@ test('saved vocabulary exports to CozyInk, Quizlet, and Anki', () => {
   assert.ok(quizlet.text.includes('luminous'));
   assert.ok(quizlet.text.split('\n')[0].includes('\t'));
   assert.ok(anki.text.includes('luminous'));
-  assert.equal(anki.text.split('\n')[0].split('\t').length, 3);
+  assert.ok(anki.text.startsWith('#separator:Tab'));
+  assert.equal(anki.text.split('\n').find(l => l.includes('luminous')).split('\t').length, 3);
 });
 
 test('source files expose their UMD APIs as browser globals', () => {

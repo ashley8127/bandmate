@@ -135,6 +135,7 @@
             var r = X[names[i]](vocab);
             if (typeof r === 'string' && r.trim()) return r;
             if (r && typeof r.content === 'string' && r.content.trim()) return r.content;
+            if (r && typeof r.text === 'string' && r.text.trim()) return r.text;
           } catch (e) { /* fallback below */ }
         }
       }
@@ -396,6 +397,7 @@
         state.vocab = data.vocab || [];
         state.errors = data.errors || [];
         state.settings = Object.assign(state.settings, data.settings || {});
+        state.writingSpeaking = data.writingSpeaking || state.writingSpeaking || {};
       }
       render();
     };

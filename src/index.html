@@ -18,7 +18,31 @@
 <script src="parser.js" onerror="this.remove()"></script>
 <script src="engine.js" onerror="this.remove()"></script>
 <script src="exporters.js" onerror="this.remove()"></script>
+<script src="store.js" onerror="this.remove()"></script>
+<script src="sample-tests.js" onerror="this.remove()"></script>
+<script src="ai-grading.js" onerror="this.remove()"></script>
 <script src="writing-speaking.js" onerror="this.remove()"></script>
+<script src="update-ui.js" onerror="this.remove()"></script>
+<script>
+// Integration aliases: engine/parser/exporters expose BandMate* globals.
+window.Parser = window.BandMateParser || window.Parser;
+window.Exporters = window.BandMateExporters || window.Exporters;
+if (window.BandMateEngine) {
+  window.Engine = Object.assign({}, window.BandMateEngine, {
+    grade: function (test, answers) {
+      var qs = (test.questions || []).map(function (q) {
+        return { id: q.id, number: q.number || q.id, answer: q.answer, acceptedAnswers: q.acceptedAnswers, type: q.type };
+      });
+      var byNumber = {}; qs.forEach(function(q){ byNumber[q.number] = answers[q.id]; });
+      var r = window.BandMateEngine.gradeBlind({ questions: qs, answers: byNumber });
+      var wrongNums = r.wrong || [];
+      var wrong = qs.filter(function(q){return wrongNums.indexOf(q.number)>=0;}).map(function(q){return q.id;});
+      var correct = qs.map(function(q){return q.id;}).filter(function(id){return wrong.indexOf(id)<0;});
+      return { score: r.score, total: r.total || qs.length, correct: correct, wrong: wrong };
+    }
+  });
+}
+</script>
 <script src="app.js"></script>
 </body>
 </html>

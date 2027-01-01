@@ -1,0 +1,13 @@
+[2027-01-01 23:20:29 ICT] WATCHDOG CODEX ENGINE — PASS
+- Branch feat/codex-engine tip: 42a54166456fa8946ec438bd141db4af00883119
+- Merge vào main: de530e9f70584e132a10cd3f4d4467f733026e23 "Merge branch 'feat/codex-engine'" (parents 14d6581 + 42a5416); git log refs/heads/main..feat/codex-engine = rỗng (fully merged, không commit nào còn ngoài main)
+- 5 commit Codex-written, tất cả ancestor-of-main YES (git merge-base --is-ancestor):
+  7df5fa8 feat(engine): vocab exporters CozyInk/Quizlet/Anki + tests (Codex-written)
+  cf5a27f feat(engine): Cambridge-format test parser + answer key + validation (Codex-written)
+  6cae1ec test(parser): YNNG/word-limit/unknown/requireForty coverage; fix wrapped MCQ options (Codex-written)
+  e9a5bb6 feat(engine): blind grading, retry, tracker, stats, 1/3/7 error notebook, band conversion (Codex-written)
+  42a5416 test(engine): end-to-end parser->blind grade->retry->error notebook + UMD globals (Codex-written)
+- Files trên main (HEAD 39e888a): src/parser.js 601 dòng/20511B, src/engine.js 650 dòng/20788B, src/exporters.js 200 dòng/6110B
+- Tests liên quan: test/parser.test.js, test/parser-extra.test.js, test/engine.test.js, test/exporters.test.js, test/integration.test.js (cùng app-integration/update/writing-speaking)
+- npm test (node --test test/*.test.js): tests 55, pass 55, fail 0, skipped 0, duration_ms 2710.21, EXIT:0 — XANH
+- Lưu ý: sau merge có các fix integration/review/tester/export trên main chạm engine/exporters (246a5d1, 1dd69e9, 6cf3932, 53ac27f, a5a0d4d, 7015259); trạng thái hiện tại vẫn pass 55/55. Working tree main sạch trừ package-lock.json untracked (không liên quan engine).

@@ -1,0 +1,13 @@
+[2027-01-01 23:20:23 ICT] WATCHDOG FRONTEND BandMate
+- Branch feat/frontend: bd2b5bf6decfe510f59fcb57a68f938c1ab1beab (feat(frontend): BandMate 0.1 Reading/Listening exam UI)
+- Main: 39e888a73b846ac0833325769595342c20a7c522 (= origin/main)
+- Merge check: git merge-base --is-ancestor bd2b5bf main => YES; git branch --merged main includes feat/frontend; git branch -a --contains bd2b5bf => feat/frontend, main, remotes/origin/main; merge-base(bd2b5bf,main)=bd2b5bf6decfe510f59fcb57a68f938c1ab1beab
+- Commit bd2b5bf files: src/app.js (+1802), src/demo-data.js (+261), src/index.html, src/styles.css (+199); 4 files, 2286 insertions
+- Files on disk + in main tree (git ls-tree refs/heads/main):
+  src/app.js       98329 bytes, 1857 lines, blob 06615361aad4105a4470a6d0915460cc6f4f9993
+  src/index.html    2811 bytes,   54 lines, blob 326560f8d88b44112c320fc74608bb0fd804b333
+  src/styles.css   13059 bytes,  199 lines, blob edbd1768010396d373b4f630dd88c958c2eda85d
+  src/demo-data.js 20909 bytes,  261 lines, blob 61fd5f52fed94df4edcf5818a5a807b5da4aabe9
+- Note: paths are under src/ (no index.html/styles.css/demo-data.js at repo root). app.js/index.html on main are newer/larger than at bd2b5bf (94397/944 bytes) due to later integration commits; styles.css/demo-data.js blobs unchanged from bd2b5bf.
+- Working tree: on main...origin/main, only untracked package-lock.json.
+- Verdict: PASS - feat/frontend bd2b5bf already merged into main (and origin/main); all 4 frontend files exist.

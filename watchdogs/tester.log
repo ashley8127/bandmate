@@ -1,0 +1,28 @@
+[2027-01-01 23:20:33 ICT] WATCHDOG RIENG TESTER BandMate — VERIFY BLOCK demo MCQ/matching -> fix -> re-test PASS
+
+BLOCK (tester): demo MCQ/matching chấm sai qua adapter (option shape / sharedOptions / engine type+options+alternatives không khớp), đáp án đúng không đạt điểm tối đa.
+
+FIX (git log, ~/workspace/bandmate):
+- 6cf3932127a12406582fb7992c972809e9119f79 2027-01-01 16:04:49 +0000 (23:04:49 ICT)
+  "fix(tester-block): demo MCQ/matching option shape, sharedOptions, engine type/options/alternatives"
+  files: src/app.js, src/index.html, test/app-integration.test.js (23 insertions, 5 deletions)
+  Nội dung: app.js lấy group choices từ g.sharedOptions khi g.choices rỗng; option có value thì giữ {value,label} nguyên; index.html adapter map type mcq->multiple_choice, matching->matching_information (kèm tfng/ynng/completion/short), truyền options {label:o.value,text:o.label} và alternatives vào engine.
+- 53ac27fa25519fd24ba6da5405425d3b005e2c15 2027-01-01 16:05:00 +0000 (23:05:00 ICT)
+  "fix: alternative answers (2 / two) grading via engine splitAlternatives"
+  files: PM-CHECKLIST.md, src/index.html, test/app-integration.test.js
+  Nội dung: adapter giữ nguyên answer gốc (kể cả dạng "2 / two") + acceptedAnswers, để engine splitAlternatives tự tách; regression test nộp phương án đầu tiên của đáp án thay thế.
+
+REGRESSION TEST (test/app-integration.test.js, dòng cuối file):
+  test('tester BLOCK: demo Reading/Listening correct answers score full via adapter', ...)
+  - loadWindow(): nạp src/parser.js + src/engine.js + src/exporters.js + adapter thật trong src/index.html (vm context)
+  - nạp src/demo-data.js, với mỗi test trong window.BandMateDemo: answers[q.id] = phương án đầu của q.answer, Engine.grade(t, answers), assert score == questions.length kèm wrong list khi fail.
+
+RE-TEST ĐỘC LẬP (watchdog tự chạy lại, không chỉ đọc báo cáo):
+  demo-reading-trees    score=13/13 wrong=[] types=tfng,mcq,completion,matching
+  demo-listening-sports score=10/10 wrong=[] types=completion,mcq,matching
+  => Reading 13/13 PASS, Listening 10/10 PASS (MCQ + matching đều có mặt trong cả hai demo).
+
+NPM TEST (npm test = node --test test/*.test.js):
+  tests 55, pass 55, fail 0, cancelled 0, skipped 0, duration_ms ~2216
+
+KẾT LUẬN: BLOCK của tester đã được fix bởi 6cf3932 + 53ac27f, có regression test khóa lại trong test/app-integration.test.js, re-test PASS Reading 13/13 + Listening 10/10, toàn bộ suite 55/55 xanh tại thời điểm kiểm chứng.

@@ -1,0 +1,9 @@
+[2027-01-01 23:20:27 ICT] member=coordinator result=PASS idle_gt_15m=NO
+  evidence_git_main: HEAD 39e888a73b846ac0833325769595342c20a7c522 == origin/main (~/workspace/bandmate, refs/heads/main)
+  evidence_merges_ICT: 14d6581 22:49:55 Merge feat/updater; de530e9 22:49:56 Merge feat/codex-engine; a277495 22:49:56 Merge feat/frontend; 33d6b98 22:49:56 Merge feat/writing-speaking
+  evidence_fix_commits_ICT: 246a5d1 22:50:12 fix(integration); 1dd69e9 22:52:43 fix(review-block); 6cf3932 23:04:49 fix(tester-block); 53ac27f 23:05:00 fix alternative answers; a5a0d4d 23:05:15 fix(export); 7015259 23:05:26 fix(export); fb9711c 23:05:32 docs PM checklist/README
+  evidence_demo_commit: 39e888a 23:09:14 ICT demo: interactive single-file demo + desktop screenshots of every screen (11 files)
+  evidence_demo_files: demo/bandmate-demo.html 295788B (23:08:50 ICT); demo/screenshots/ 10 PNG 01-library,02-import,03-exam-reading,04-result-blind,05-error-notebook,06-vocabulary,07-writing,08-speaking,09-settings-update,10-exam-listening (23:09:01-23:09:10 ICT)
+  evidence_dist: dist/BandMate-0.1.0-win-x64.exe + arm64/x64-manifest.json updated 23:16 ICT; mac/win zips 23:09-23:11 ICT
+  evidence_release_github: ashley8127/bandmate v0.1.0 "BandMate 0.1.0" published 2027-01-01T16:19:25Z = 23:19:25 ICT, not draft/prerelease, https://github.com/ashley8127/bandmate/releases/tag/v0.1.0, 6 assets: BandMate-0.1.0-arm64-mac.zip 117075648B, BandMate-0.1.0-mac.zip 121636151B, BandMate-0.1.0-win.zip 153656653B, BandMate-0.1.0-win-x64.exe 117756228B, BandMate-0.1.0-arm64-manifest.json 69641B, BandMate-0.1.0-x64-manifest.json 69639B (verified via gh release view)
+  idle_check: latest coordinator activity = release publish 23:19:25 ICT, ~1m before check 23:20:27 ICT; latest commit 23:09:14 ICT (~11m). NOT idle >15m.

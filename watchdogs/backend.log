@@ -1,0 +1,16 @@
+[2027-01-01 23:20:33 +07 (ICT)] WATCHDOG BACKEND BandMate — PASS
+- Branch feat/backend tip: caf1bbd docs: run/demo/build, data model, export formats, samples
+- Main HEAD: 39e888a demo: interactive single-file demo + desktop screenshots of every screen
+- Merge check: git merge-base --is-ancestor feat/backend main => true; git rev-list --count main..feat/backend => 0 (fully merged, fast-forward into main base, no separate merge commit; other branches merged on top)
+- 4 backend commits all IN main:
+  6d07085 feat(backend): local data model, error notebook 1/3/7, vocab export
+  81f8627 feat(content): original shortened sample Reading + Listening
+  0add896 feat(backend): app icon and browser demo server
+  caf1bbd docs: run/demo/build, data model, export formats, samples
+  (base scaffold: 8835c01 chore: scaffold BandMate Electron app)
+- Files exist on main tree (git ls-tree -r main + blob/size):
+  src/store.js        blob=afd95cffcc7d1a0f7f66afa19333a83576dc45ca size=21956 bytes last=6d07085
+  src/sample-tests.js blob=99cde009ae168dff91a09fc471fb91bc2308e2c1 size=31243 bytes last=81f8627
+  assets/icon.png     blob=bcf4e838c91c654b16b72a98dffe6545d45958c4 size=38749 bytes last=0add896
+  tools/make-demo.js  blob=41f7b618f2498b8589a63fcb2affd199fcd5a364 size=3877 bytes last=0add896
+- Working tree (main checked out) also has all 4 files with matching sizes.

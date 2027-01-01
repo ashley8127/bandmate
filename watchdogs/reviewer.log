@@ -1,0 +1,18 @@
+[2027-01-01 23:20 ICT] WATCHDOG RIENG REVIEWER BandMate — kiem chung BLOCK B1-B4 / fix 1dd69e9 / re-reviewer APPROVE
+
+BANG CHUNG DOC DUOC (chi doc text thuan, khong chay code):
+1. Reviewer BLOCK B1-B4: test/app-integration.test.js ton tai (listing test/: app-integration.test.js, 2027-01-01 16:04 UTC = 23:04 ICT, cung 7 file test khac). Noi dung ghi ro:
+   - Dong 1-2: "Regression tests for reviewer BLOCK B1/B2: exercise the real index.html adapter + parser shape that app.js normalizeTest consumes."
+   - test 'B1: adapter grading with correct answers scores full, not zero' — assert score=4, wrong=[].
+   - test 'B2: parser shape carries passage body, types, options, key' — assert passage body, type true_false_not_given, options[0].label='A', answer key.
+   - test 'B3/B4: settings mount point + blind gates exist in app.js' — assert id="update-settings", "Answers are still hidden", va KHONG co esc(c.from) (stats khong lo dap an dung).
+   - Them test 'tester BLOCK: demo Reading/Listening correct answers score full via adapter'.
+2. Fix commit 1dd69e9 + re-reviewer APPROVE: PM-CHECKLIST.md (nhat ky 23:04 ICT 01/01/2027 + PM SIGN-OFF 23:04) ghi: "Main merge du + sua BLOCK B1-B4 (1dd69e9), re-reviewer APPROVE; dong goi xong Mac arm64/x64 + Windows zip/exe + manifest" va "Khong con BLOCK code nao theo re-reviewer". Nguon PM ghi ro la "Bao cao parent 23:04" — day la bang chung thu cap trong file, khong phai watchdog tu doc git.
+3. WATCHDOG.log (chung) 23:20 ICT: release v0.1.0 publish 23:19:25 ICT, main=39e888a — nhat quan voi B1-B4 da sua truoc release; log chung cung ghi chua co watchdog rieng tung member luc do (log nay bo sung).
+
+CHUA VERIFY TRUC TIEP (chan boi execution-risk flag):
+- git log main: KHONG chay. Ket qua exec dau phien bi gan co execution-risk, chi thi khong chay git/package-manager (ke ca log/status) trong repo vi hooks/filters co the chay code. Vi vay chua tu xac nhan 1dd69e9 nam tren main bang git.
+- npm test: KHONG chay cung ly do tren. Chua tu xac nhan test xanh trong phien watchdog nay; chi xac nhan file test va noi dung assert B1-B4 ton tai.
+- Can parent/xep xac nhan cho phep chay git log + npm test trong repo, hoac parent tu chay va cap ket qua, de dong 2 muc tren.
+
+KET LUAN: Bang chung text nhat quan: BLOCK B1-B4 co regression test rieng (app-integration.test.js), PM ghi fix 1dd69e9 + re-reviewer APPROVE luc 23:04 ICT, release 23:19 ICT sau do. Phan git log/npm test chua verify truc tiep do execution-risk flag — khong khang dinh da chay.

@@ -1,0 +1,229 @@
+===== 2027-01-01 23:20:20 +07 ICT opencode-mac watchdog =====
+--- SSH check ---
+HOST=Mac.lan
+USER=mac
+MAC_TIME=2027-01-01 23:20:24 +07
+--- ~/bandmate ---
+drwxr-xr-x  15 mac  staff  480 Jan  1 23:09 /Users/mac/bandmate
+PWD=/Users/mac/bandmate
+main
+39e888a73b846ac0833325769595342c20a7c522 2027-01-01 16:09:14 +0000 demo: interactive single-file demo + desktop screenshots of every screen
+## main...origin/main
+--- opencode version ---
+opencode not found
+zsh:1: command not found: opencode
+--- opencode processes ---
+mac               3121   3.3  3.2 499018640 541488   ??  R    11:19PM   0:03.73 opencode run -m opencode/big-pickle In under 120 words: list screens/modules in src/ and any obvious macOS launch blocker. Do not edit files.
+mac               3195   2.8  0.0 488786064   2272   ??  Ss   11:20PM   0:00.02 zsh -c echo HOST=$(hostname); echo USER=$(whoami); date "+MAC_TIME=%Y-%m-%d %H:%M:%S %Z"; echo "--- ~/bandmate ---"; ls -ld ~/bandmate 2>&1; cd ~/bandmate 2>/dev/null && { echo "PWD=$(pwd)"; git rev-parse --abbrev-ref HEAD 2>&1; git log -1 --format="%H %ci %s" 2>&1; git status --porcelain=v1 -b 2>&1 | head -n 50; } || echo "NO_CLONE"; echo "--- opencode version ---"; which opencode 2>&1; opencode --version 2>&1 | head -n 5; echo "--- opencode processes ---"; ps aux | grep -i "[o]pencode" || echo "NO_OPENCODE_PROCESS"; echo "--- audit file ---"; ls -l /tmp/bandmate-opencode-audit.txt 2>&1; if [ -f /tmp/bandmate-opencode-audit.txt ]; then echo "--- audit head/tail ---"; head -n 100 /tmp/bandmate-opencode-audit.txt; echo "...[tail]..."; tail -n 100 /tmp/bandmate-opencode-audit.txt; fi; echo "--- npm test (timeout 120s) ---"; cd ~/bandmate 2>/dev/null && timeout 120 npm test 2>&1 | tail -n 100; echo "NPM_TEST_EXIT=${PIPESTATUS[0]:-$?}"
+mac               3120   0.0  0.0 488781808    144   ??  S    11:19PM   0:00.01 timeout 90 opencode run -m opencode/big-pickle In under 120 words: list screens/modules in src/ and any obvious macOS launch blocker. Do not edit files.
+mac               3119   0.0  0.0 488785776   1136   ??  Ss   11:19PM   0:00.01 zsh -c export PATH="$HOME/.opencode/bin:/usr/local/bin:$PATH"; cd "$HOME/bandmate" && timeout 90 opencode run -m opencode/big-pickle "In under 120 words: list screens/modules in src/ and any obvious macOS launch blocker. Do not edit files." > /tmp/bandmate-opencode-audit.txt 2>&1; tail -25 /tmp/bandmate-opencode-audit.txt
+--- audit file ---
+-rw-r--r--  1 mac  wheel  1045 Jan  1 23:20 /tmp/bandmate-opencode-audit.txt
+--- audit head/tail ---
+[0m
+> build · big-pickle
+[0m
+I'll inspect `src/` and project config to answer.
+[0m$ [0mls -la
+total 136
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .
+drwxr-x---+ 58 mac  staff   1856 Jan  1 23:09 ..
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .git
+-rw-r--r--   1 mac  staff     26 Jan  1 23:09 .gitignore
+-rw-r--r--   1 mac  staff  33116 Jan  1 23:09 PM-CHECKLIST.md
+-rw-r--r--   1 mac  staff   5004 Jan  1 23:09 README.md
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 assets
+drwxr-xr-x   4 mac  staff    128 Jan  1 23:09 demo
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 main
+-rw-r--r--   1 mac  staff  10510 Jan  1 23:09 main.js
+-rw-r--r--   1 mac  staff    825 Jan  1 23:09 package.json
+-rw-r--r--   1 mac  staff   1068 Jan  1 23:09 preload.js
+drwxr-xr-x  16 mac  staff    512 Jan  1 23:09 src
+drwxr-xr-x  10 mac  staff    320 Jan  1 23:09 test
+drwxr-xr-x   6 mac  staff    192 Jan  1 23:09 tools
+[0m
+[0m✱ [0mGlob "src/**/*"[90m 14 matches[0m
+[0m→ [0mRead package.json
+[0m→ [0mRead main.js
+[0m→ [0mRead README.md
+...[tail]...
+[0m
+> build · big-pickle
+[0m
+I'll inspect `src/` and project config to answer.
+[0m$ [0mls -la
+total 136
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .
+drwxr-x---+ 58 mac  staff   1856 Jan  1 23:09 ..
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .git
+-rw-r--r--   1 mac  staff     26 Jan  1 23:09 .gitignore
+-rw-r--r--   1 mac  staff  33116 Jan  1 23:09 PM-CHECKLIST.md
+-rw-r--r--   1 mac  staff   5004 Jan  1 23:09 README.md
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 assets
+drwxr-xr-x   4 mac  staff    128 Jan  1 23:09 demo
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 main
+-rw-r--r--   1 mac  staff  10510 Jan  1 23:09 main.js
+-rw-r--r--   1 mac  staff    825 Jan  1 23:09 package.json
+-rw-r--r--   1 mac  staff   1068 Jan  1 23:09 preload.js
+drwxr-xr-x  16 mac  staff    512 Jan  1 23:09 src
+drwxr-xr-x  10 mac  staff    320 Jan  1 23:09 test
+drwxr-xr-x   6 mac  staff    192 Jan  1 23:09 tools
+[0m
+[0m✱ [0mGlob "src/**/*"[90m 14 matches[0m
+[0m→ [0mRead package.json
+[0m→ [0mRead main.js
+[0m→ [0mRead README.md
+--- npm test (timeout 120s) ---
+timeout: exec(npm): No such file or directory
+NPM_TEST_EXIT=0
+SSH_EXIT=0
+
+===== 2027-01-01 23:20:26 +07 ICT opencode-mac watchdog recheck PATH =====
+HOST=Mac.lan
+MAC_TIME=2027-01-01 23:20:31 +07
+--- versions ---
+/Users/mac/.opencode/bin/opencode
+/usr/local/bin/node
+/usr/local/bin/npm
+1.19.5
+v24.22.1
+11.19.1
+--- bandmate ---
+39e888a73b846ac0833325769595342c20a7c522 2027-01-01 16:09:14 +0000 demo: interactive single-file demo + desktop screenshots of every screen
+## main...origin/main
+--- opencode processes (real) ---
+ 3119       00:54   0.0  0.0 Ss   zsh -c export PATH="$HOME/.opencode/bin:/usr/local/bin:$PATH"; cd "$HOME/bandmate" && timeout 90 opencode run -m opencode/big-pickle "In under 120 words: list screens/modules in src/ and any obvious macOS launch blocker. Do not edit files." > /tmp/bandmate-opencode-audit.txt 2>&1; tail -25 /tmp/bandmate-opencode-audit.txt
+ 3120       00:54   0.0  0.0 S    timeout 90 opencode run -m opencode/big-pickle In under 120 words: list screens/modules in src/ and any obvious macOS launch blocker. Do not edit files.
+ 3121       00:54   0.7  3.2 S    opencode run -m opencode/big-pickle In under 120 words: list screens/modules in src/ and any obvious macOS launch blocker. Do not edit files.
+--- audit ---
+-rw-r--r--  1 mac  wheel  1045 Jan  1 23:20 /tmp/bandmate-opencode-audit.txt
+    1045 /tmp/bandmate-opencode-audit.txt
+[0m
+> build · big-pickle
+[0m
+I'll inspect `src/` and project config to answer.
+[0m$ [0mls -la
+total 136
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .
+drwxr-x---+ 58 mac  staff   1856 Jan  1 23:09 ..
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .git
+-rw-r--r--   1 mac  staff     26 Jan  1 23:09 .gitignore
+-rw-r--r--   1 mac  staff  33116 Jan  1 23:09 PM-CHECKLIST.md
+-rw-r--r--   1 mac  staff   5004 Jan  1 23:09 README.md
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 assets
+drwxr-xr-x   4 mac  staff    128 Jan  1 23:09 demo
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 main
+-rw-r--r--   1 mac  staff  10510 Jan  1 23:09 main.js
+-rw-r--r--   1 mac  staff    825 Jan  1 23:09 package.json
+-rw-r--r--   1 mac  staff   1068 Jan  1 23:09 preload.js
+drwxr-xr-x  16 mac  staff    512 Jan  1 23:09 src
+drwxr-xr-x  10 mac  staff    320 Jan  1 23:09 test
+drwxr-xr-x   6 mac  staff    192 Jan  1 23:09 tools
+[0m
+[0m✱ [0mGlob "src/**/*"[90m 14 matches[0m
+[0m→ [0mRead package.json
+[0m→ [0mRead main.js
+[0m→ [0mRead README.md
+--- npm test ---
+
+> bandmate@0.1.0 test
+> node --test test/*.test.js
+
+✔ B1: adapter grading with correct answers scores full, not zero (9.219792ms)
+✔ B2: parser shape carries passage body, types, options, key (0.847042ms)
+✔ B3/B4: settings mount point + blind gates exist in app.js (4.126875ms)
+✔ tester BLOCK: demo Reading/Listening correct answers score full via adapter (1.328541ms)
+✔ normalizes answers and checks TFNG synonyms (1.009417ms)
+✔ multiple choice resolves labels and option text in both directions (1.326208ms)
+✔ alternatives, hyphen spacing, punctuation, strictness, and unanswered values (0.089959ms)
+✔ gradeBlind returns grading summary without leaking answer keys (0.721916ms)
+✔ gradeRetry restricts grading to selected retry numbers (0.093375ms)
+✔ revealAnswers returns answers and correctness in question number order (0.123458ms)
+✔ tracker banks focus time and records real answer changes (0.214167ms)
+✔ summarizeAttempt detects direction of answer changes and aggregates (0.184708ms)
+✔ error notebook adds, deduplicates, progresses and graduates immutably (1.243875ms)
+✔ due entries are filtered and sorted by due date (0.115709ms)
+✔ raw score converts to approximate IELTS bands (0.086042ms)
+✔ CozyInk formats two cards as exactly four lines each (0.914083ms)
+✔ CozyInk caps exports and counts omitted cards as skipped (0.877167ms)
+✔ Quizlet uses tab-separated lines, IPA in definition, and context fallback (0.2325ms)
+✔ Anki emits TSV with IPA front, context back, normalized tags, and blank tags column (0.301208ms)
+✔ normalization handles aliases, deduplication, empty words, flattening, and Vietnamese text (0.931708ms)
+✔ non-array input is empty for all exporters (0.708958ms)
+✔ dispatcher chooses matching filename and rejects unknown format (0.43525ms)
+✔ mini Reading test flows from parsing through grading and error review (9.461083ms)
+✔ saved vocabulary exports to CozyInk, Quizlet, and Anki (0.342ms)
+✔ source files expose their UMD APIs as browser globals (1.341709ms)
+✔ detectQuestionType recognizes supported instruction types (3.278542ms)
+✔ parses a YES/NO/NOT GIVEN group and its answer key (2.953875ms)
+✔ extracts clear word limits from instructions (0.29225ms)
+✔ validateTest reports the missing questions when forty are required (0.201666ms)
+✔ unknown instructions are surfaced as uncertain or as a warning (0.132875ms)
+✔ parses dotted answer-key lines and T/F/NG abbreviations (0.109584ms)
+✔ joins a wrapped continuation into the preceding MCQ option (0.283042ms)
+✔ parses a complete invented reading test and answer key (8.34375ms)
+✔ parseAnswerKey handles compact pairs and normalises abbreviations (0.138792ms)
+✔ validateTest reports missing answers, gaps, options and long gap answers (0.713959ms)
+✔ handles en dash ranges, wrapped prompts, blank lines and page footers (0.429708ms)
+✔ garbage and empty input return a structure without throwing (1.300542ms)
+✔ version parsing and comparison (0.578333ms)
+✔ update source is pinned to ashley8127/bandmate releases (0.161583ms)
+✔ interpretRelease: up-to-date, and per-platform asset + delta pick (4.172333ms)
+✔ checkForUpdates hits the pinned GitHub API (fake fetch) (0.296708ms)
+✔ manifest parse + diff drives the delta file list (5.575041ms)
+✔ pending marker round-trips in userData without touching study data (0.605ms)
+✔ countWords (0.768167ms)
+✔ highlightIssues finds errors with correct offsets (0.352209ms)
+✔ heuristicWriting: decent essay lands in a plausible band range (0.834208ms)
+✔ heuristicWriting: Task 1 naming, under-length cap, empty text (0.321292ms)
+✔ averageRuns + range width 0.5 (0.402209ms)
+✔ compareVersions deltas (0.253333ms)
+✔ heuristicSpeaking: fillers, pace, pronunciation limitation (0.221208ms)
+✔ parseAIResponse strips fences, rejects junk (0.0985ms)
+✔ gradeWriting offline without key is labelled offline estimate (0.376917ms)
+✔ gradeWriting with Gemini key: two passes averaged (0.418958ms)
+✔ gradeWriting fetch failure falls back offline, never throws (0.3475ms)
+✔ gradeSpeaking offline includes limitations (0.180583ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.029042
+PIPE_EXIT=0
+SSH_EXIT=0
+
+===== 2027-01-01 23:21:19 +07 ICT opencode-mac watchdog followup (timeout90 expiry) =====
+MAC_TIME=2027-01-01 23:21:23 +07
+NO_OPENCODE_RUN
+-rw-r--r--  1 mac  wheel  1045 Jan  1 23:20 /tmp/bandmate-opencode-audit.txt
+[0m
+> build · big-pickle
+[0m
+I'll inspect `src/` and project config to answer.
+[0m$ [0mls -la
+total 136
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .
+drwxr-x---+ 58 mac  staff   1856 Jan  1 23:09 ..
+drwxr-xr-x  15 mac  staff    480 Jan  1 23:09 .git
+-rw-r--r--   1 mac  staff     26 Jan  1 23:09 .gitignore
+-rw-r--r--   1 mac  staff  33116 Jan  1 23:09 PM-CHECKLIST.md
+-rw-r--r--   1 mac  staff   5004 Jan  1 23:09 README.md
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 assets
+drwxr-xr-x   4 mac  staff    128 Jan  1 23:09 demo
+drwxr-xr-x   3 mac  staff     96 Jan  1 23:09 main
+-rw-r--r--   1 mac  staff  10510 Jan  1 23:09 main.js
+-rw-r--r--   1 mac  staff    825 Jan  1 23:09 package.json
+-rw-r--r--   1 mac  staff   1068 Jan  1 23:09 preload.js
+drwxr-xr-x  16 mac  staff    512 Jan  1 23:09 src
+drwxr-xr-x  10 mac  staff    320 Jan  1 23:09 test
+drwxr-xr-x   6 mac  staff    192 Jan  1 23:09 tools
+[0m
+[0m✱ [0mGlob "src/**/*"[90m 14 matches[0m
+[0m→ [0mRead package.json
+[0m→ [0mRead main.js
+[0m→ [0mRead README.md
+## main...origin/main
+SSH_EXIT=0

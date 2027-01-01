@@ -539,8 +539,8 @@
   }
   function placeholderHtml(kind) {
     return '<div class="hero"><h1>' + (kind === 'writing' ? 'Writing' : 'Speaking') + '</h1>' +
-      '<p class="muted">This module is being built separately and will appear here.</p></div>' +
-      '<div class="card empty" id="ws-mount">Coming in BandMate 0.1 — ' +
+      '</div>' +
+      '<div class="card empty" id="ws-mount">' +
       (kind === 'writing'
         ? 'Task 1 &amp; Task 2 with word count and AI feedback per criterion.'
         : 'Part 1 / 2 / 3 recording practice with cue-card timing.') + '</div>';

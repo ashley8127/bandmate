@@ -12,7 +12,7 @@ test('CozyInk formats two cards as exactly four lines each', () => {
 
   assert.equal(
     result.text,
-    'serendipity\n/ˌser.ənˈdɪp.ə.ti/\nfinding something good\nA lucky discovery.\n\nhọc\n\nto study\n'
+    'serendipity\n/ˌser.ənˈdɪp.ə.ti/\nfinding something good\nA lucky discovery.\n\nhọc\nto study'
   );
   assert.equal(result.count, 2);
   assert.equal(result.skipped, 0);
@@ -46,6 +46,7 @@ test('Anki emits TSV with IPA front, context back, normalized tags, and blank ta
 
   assert.equal(
     result.text,
+    '#separator:Tab\n#html:false\n#columns:Front\tBack\tTags\n#tags column:3\n' +
     'resilient (/rɪˈzɪl.i.ənt/)\table to recover — She stayed resilient.\tschool_life IELTS band_mate\n' +
     'quiet\tmaking little noise\tband_mate'
   );

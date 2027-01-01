@@ -108,12 +108,12 @@
   function toCozyInk(entries, options) {
     var prepared = prepare(entries, options, COZYINK_LIMIT);
     var text = prepared.entries.map(function (entry) {
-      return [
-        entry.word,
-        normalizeIpa(entry.ipa),
-        entry.meaning,
-        entry.context
-      ].join('\n');
+      var lines = [entry.word];
+      var ipa = normalizeIpa(entry.ipa);
+      if (ipa) lines.push(ipa);
+      lines.push(entry.meaning);
+      if (entry.context) lines.push(entry.context);
+      return lines.join('\n');
     }).join('\n\n');
 
     return {
@@ -146,7 +146,7 @@
   function toAnki(entries, options) {
     var prepared = prepare(entries, options);
     var defaultTag = options && options.defaultTag ? flatten(options.defaultTag) : '';
-    var text = prepared.entries.map(function (entry) {
+    var rows = prepared.entries.map(function (entry) {
       var front = entry.word;
       var ipa = normalizeIpa(entry.ipa);
       if (ipa) front += ' (' + ipa + ')';
@@ -160,8 +160,9 @@
       if (defaultTag && tags.indexOf(defaultTag.replace(/\s+/g, '_')) === -1) {
         tags.push(defaultTag.replace(/\s+/g, '_'));
       }
-      return front + '\t' + back + '\t' + tags.join(' ');
-    }).join('\n');
+      return front + '\t' + back + '\t' + (tags.length ? tags.join(' ') : 'bandmate');
+    });
+    var text = '#separator:Tab\n#html:false\n#columns:Front\tBack\tTags\n#tags column:3\n' + rows.join('\n');
 
     return {
       text: text,

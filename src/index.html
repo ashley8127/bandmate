@@ -1,1 +1,24 @@
-<!doctype html><title>BandMate</title><h1>BandMate</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandMate — IELTS Computer-Test Practice</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="writing-speaking.css" onerror="this.remove()">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="modal-root"></div>
+<div id="menu-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<script src="demo-data.js"></script>
+<!-- Optional modules from other branches (parser/engine/exporters). If present
+     they are picked up automatically; the app works without them. -->
+<script src="parser.js" onerror="this.remove()"></script>
+<script src="engine.js" onerror="this.remove()"></script>
+<script src="exporters.js" onerror="this.remove()"></script>
+<script src="writing-speaking.js" onerror="this.remove()"></script>
+<script src="app.js"></script>
+</body>
+</html>

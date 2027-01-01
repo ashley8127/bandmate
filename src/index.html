@@ -34,7 +34,8 @@ if (window.BandMateEngine) {
         return { id: q.id, number: q.number || q.id, answer: q.answer, acceptedAnswers: q.acceptedAnswers, type: q.type };
       });
       var byNumber = {}; qs.forEach(function(q){ byNumber[q.number] = answers[q.id]; });
-      var r = window.BandMateEngine.gradeBlind({ questions: qs, answers: byNumber });
+      var key = {}; qs.forEach(function(q){ key[q.number] = q.answer; });
+      var r = window.BandMateEngine.gradeBlind({ questions: qs, answers: byNumber, answerKey: key });
       var wrongNums = r.wrong || [];
       var wrong = qs.filter(function(q){return wrongNums.indexOf(q.number)>=0;}).map(function(q){return q.id;});
       var correct = qs.map(function(q){return q.id;}).filter(function(id){return wrong.indexOf(id)<0;});

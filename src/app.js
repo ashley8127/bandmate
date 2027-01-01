@@ -279,31 +279,75 @@
           var r = fn.call(P, text, meta);
           var t = r && (r.test || r);
           if (t && Array.isArray(t.questions) && t.questions.length) {
-            return { test: normalizeTest(t, meta), warnings: (r && r.warnings) || [] };
+            return { test: normalizeTest(t, meta), warnings: ((r && r.warnings) || []).map(function (w) { return typeof w === 'string' ? w : (w.message || w.code || String(w)); }) };
           }
         } catch (e) { /* fallback below */ }
       }
     }
     return parseLocal(text, meta);
   }
+  var PARSER_TYPE_MAP = { true_false_not_given: 'tfng', yes_no_not_given: 'ynng',
+    multiple_choice: 'mcq', gap_fill: 'completion', sentence_completion: 'completion',
+    summary_completion: 'completion', note_completion: 'completion', table_completion: 'completion',
+    form_completion: 'completion', flow_chart_completion: 'completion',
+    matching_headings: 'matching', matching_information: 'matching',
+    matching_features: 'matching', matching_sentence_endings: 'matching',
+    short_answer: 'short', map_labelling: 'completion', diagram_labelling: 'completion' };
   function normalizeTest(t, meta) {
+    meta = meta || {};
     t.id = t.id || uid('test');
-    t.title = t.title || (meta && meta.title) || 'Imported test';
-    t.skill = t.skill || (meta && meta.skill) || 'reading';
-    t.minutes = t.minutes || (meta && meta.minutes) || 60;
+    t.title = t.title || meta.title || 'Imported test';
+    t.skill = t.skill || meta.skill || 'reading';
+    t.minutes = t.minutes || meta.minutes || (t.skill === 'listening' ? 30 : 60);
     t.source = t.source || 'imported';
-    t.passages = t.passages && t.passages.length ? t.passages
+    var rawPassages = (t.passages && t.passages.length) ? t.passages
       : [{ id: 'p1', title: t.title, paragraphs: t.paragraphs || [], transcript: t.transcript || '' }];
-    t.groups = t.groups || [];
+    t.passages = rawPassages.map(function (ps, i) {
+      var paras = ps.paragraphs;
+      if (!Array.isArray(paras) || !paras.length) {
+        var body = ps.body || ps.text || '';
+        paras = body ? body.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
+        if (!paras.length && body) paras = [body];
+      }
+      return { id: ps.id || ('p' + (i + 1)), title: ps.title || t.title,
+        paragraphs: paras, transcript: ps.transcript || (i === 0 ? (meta.transcript || '') : '') };
+    });
+    // answer key: meta field wins, then parser-embedded key
+    var key = {};
+    if (t.answerKey && typeof t.answerKey === 'object') {
+      var src = t.answerKey.answers || t.answerKey;
+      Object.keys(src).forEach(function (k) { key[k] = src[k]; });
+    }
+    if (meta.answerKey) {
+      var parsed = null;
+      if (window.Parser && typeof window.Parser.parseAnswerKey === 'function') {
+        try { parsed = window.Parser.parseAnswerKey(meta.answerKey); } catch (e) {}
+      }
+      var mk = parsed ? (parsed.answers || parsed) : parseAnswerKey(meta.answerKey);
+      Object.keys(mk || {}).forEach(function (k) { key[k] = mk[k]; });
+    }
+    var groupChoices = {};
+    (t.groups || []).forEach(function (g) {
+      if (g.choices && g.choices.length) groupChoices[g.id] = g.choices;
+    });
+    t.groups = (t.groups || []).map(function (g) {
+      return { id: g.id, instruction: g.instruction || '', type: PARSER_TYPE_MAP[g.type] || g.type,
+        questionNumbers: g.questionNumbers || [], wordLimit: g.wordLimit || null };
+    });
     t.questions = t.questions.map(function (q, i) {
-      q.id = q.id || 'q' + (q.number || i + 1);
       q.number = q.number || i + 1;
-      q.type = q.type || inferType('', q.options && q.options.length);
+      q.id = q.id || 'q' + q.number;
+      q.type = PARSER_TYPE_MAP[q.type] || q.type || inferType('', q.options && q.options.length);
       q.prompt = q.prompt || q.text || q.question || '';
-      q.options = (q.options || []).map(function (o) {
-        return typeof o === 'string' ? { value: o, label: o } : o;
+      var opts = (q.options && q.options.length) ? q.options : (groupChoices[q.groupId] || []);
+      q.options = opts.map(function (o) {
+        if (typeof o === 'string') return { value: o, label: o };
+        var label = o.label || o.value || '';
+        var text = o.text || o.label || o.value || '';
+        return { value: label || text, label: (label && text && label !== text) ? (label + '  ' + text) : text };
       });
-      q.answer = q.answer == null ? '' : String(q.answer);
+      if (q.answer == null || q.answer === '') q.answer = key[q.number] == null ? '' : key[q.number];
+      q.answer = String(q.answer == null ? '' : q.answer);
       return q;
     }).sort(function (a, b) { return a.number - b.number; });
     return t;
@@ -447,7 +491,7 @@
 
   /* ---------------- shell / navigation ---------------- */
   var NAV = [['library', 'Library'], ['import', 'Import'], ['errors', 'Error Notebook'],
-    ['vocab', 'Vocabulary'], ['writing', 'Writing'], ['speaking', 'Speaking']];
+    ['vocab', 'Vocabulary'], ['writing', 'Writing'], ['speaking', 'Speaking'], ['settings', 'Settings']];
   function shellHtml(inner) {
     var due = state.errors.filter(function (e) { return !e.resolved && e.due <= Date.now(); }).length;
     return '<div class="topnav"><div class="topnav-in">' +
@@ -476,13 +520,20 @@
     else if (route.name === 'errors') html = errorsHtml();
     else if (route.name === 'vocab') html = vocabHtml();
     else if (route.name === 'writing' || route.name === 'speaking') html = placeholderHtml(route.name);
+    else if (route.name === 'settings') html = settingsHtml();
     else html = libraryHtml();
     app.innerHTML = shellHtml(html);
     bindNav();
     ({ library: bindLibrary, import: bindImport, result: bindResult, review: bindReview,
        errors: bindErrors, vocab: bindVocab }[route.name] || function () {})();
     if (route.name === 'writing' || route.name === 'speaking') mountWritingSpeaking(route.name);
+    if (route.name === 'settings' && window.BandMateUpdateUI) { var ue = $('#update-settings'); if (ue) window.BandMateUpdateUI.mount(ue); }
     window.scrollTo(0, 0);
+  }
+  function settingsHtml() {
+    return '<div class="hero"><h1>Settings</h1><p class="muted">App updates come from the BandMate GitHub repo. Your tests, attempts, error notebook and vocabulary are kept when updating.</p></div>' +
+      '<div class="card"><h3>Software update</h3><div id="update-settings"></div></div>' +
+      '<div class="card" style="margin-top:16px"><h3>About</h3><p class="muted small">BandMate 0.1 — IELTS computer-test practice. Writing/Speaking AI grading uses your own Gemini key if you add one in those screens; otherwise it shows an offline estimate.</p></div>';
   }
   function placeholderHtml(kind) {
     return '<div class="hero"><h1>' + (kind === 'writing' ? 'Writing' : 'Speaking') + '</h1>' +
@@ -547,7 +598,7 @@
         '</td><td><b>' + a.score + '/' + a.total + '</b></td><td>≈ ' +
         bandEstimate(a.score, a.total) + '</td>' +
         '<td class="row"><button class="btn secondary small" data-result="' + a.id + '">Result</button>' +
-        '<button class="btn ghost small" data-review="' + a.id + '">Review</button></td></tr>';
+        (a.revealed ? '<button class="btn ghost small" data-review="' + a.id + '">Review</button>' : '') + '</td></tr>';
     }).join('');
     return '<div class="hero"><h1>Your test library</h1>' +
       '<p class="muted">Computer-test conditions: timer, highlights, notes and Review marks — ' +
@@ -1451,6 +1502,7 @@
     if (!a) return '<div class="card empty">Attempt not found.</div>';
     var test = getTest(a.testId);
     if (!test) return '<div class="card empty">That test is no longer in your library.</div>';
+    if (!a.revealed) return '<div class="card empty"><h2>Answers are still hidden</h2><p class="muted">Finish the blind-marking flow first: retry the wrong questions, then choose “Open answers”.</p></div>';
     var passage = a.highlightsHtml && a.highlightsHtml.passage
       ? '<div class="card" style="margin-bottom:18px"><h2>' + esc(test.passages[0].title) +
         '</h2><div class="passage" id="review-passage">' +
@@ -1688,8 +1740,7 @@
           '<h3 style="margin-top:18px">Changed from right to wrong (' + changedBad.length + ')</h3>' +
           (changedBad.length
             ? '<ul class="small">' + changedBad.slice(-8).map(function (c) {
-                return '<li>' + esc(c.test) + ' Q' + c.number + ': “' + esc(c.from) +
-                  '” → “' + esc(c.to) + '”</li>';
+                return '<li>' + esc(c.test) + ' Q' + c.number + ' — changed away from the correct answer (details after you open answers)</li>';
               }).join('') + '</ul><p class="small muted">Trust your first answer unless you find clear evidence.</p>'
             : '<p class="small muted">None recorded. Changing answers has not cost you marks yet.</p>') +
           '</div><div class="card"><h3>Score progress</h3>' +

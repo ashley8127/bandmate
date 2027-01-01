@@ -328,7 +328,8 @@
     }
     var groupChoices = {};
     (t.groups || []).forEach(function (g) {
-      if (g.choices && g.choices.length) groupChoices[g.id] = g.choices;
+      var ch = (g.choices && g.choices.length) ? g.choices : g.sharedOptions;
+      if (ch && ch.length) groupChoices[g.id] = ch;
     });
     t.groups = (t.groups || []).map(function (g) {
       return { id: g.id, instruction: g.instruction || '', type: PARSER_TYPE_MAP[g.type] || g.type,
@@ -342,8 +343,9 @@
       var opts = (q.options && q.options.length) ? q.options : (groupChoices[q.groupId] || []);
       q.options = opts.map(function (o) {
         if (typeof o === 'string') return { value: o, label: o };
-        var label = o.label || o.value || '';
-        var text = o.text || o.label || o.value || '';
+        if (o.value != null && o.value !== '') return { value: String(o.value), label: o.label || String(o.value) };
+        var label = o.label || '';
+        var text = o.text || o.label || '';
         return { value: label || text, label: (label && text && label !== text) ? (label + '  ' + text) : text };
       });
       if (q.answer == null || q.answer === '') q.answer = key[q.number] == null ? '' : key[q.number];

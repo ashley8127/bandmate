@@ -64,3 +64,14 @@ test('B3/B4: settings mount point + blind gates exist in app.js', () => {
   assert.ok(app.includes('Answers are still hidden'));
   assert.ok(!app.includes("esc(c.from)"), 'stats must not leak correct answer');
 });
+test('tester BLOCK: demo Reading/Listening correct answers score full via adapter', () => {
+  const w = loadWindow();
+  const fs2 = require('fs');
+  const ctx = w; // window === vm global
+  vm.runInContext(fs2.readFileSync(path.join(root,'src/demo-data.js'),'utf8'), ctx);
+  for (const t of w.BandMateDemo) {
+    const answers = {}; t.questions.forEach(q => answers[q.id] = q.answer);
+    const r = w.Engine.grade(t, answers);
+    assert.equal(r.score, t.questions.length, t.id + ' wrong=' + JSON.stringify(r.wrong));
+  }
+});

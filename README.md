@@ -1,5 +1,7 @@
 # BandMate
 
+IELTS computer-test practice: import tests, Reading/Listening exam simulation with blind marking, Writing AI grading (4 criteria, version 2 comparison), Speaking recording practice (Part 1/2/3), error notebook with 1/3/7-day review, vocabulary export to CozyInk/Anki/Quizlet, and in-app updates from GitHub Releases (ashley8127/bandmate) that keep your study data.
+
 IELTS computer-test practice desktop app (Mac/Windows). Version 0.1:
 Reading + Listening exam simulation, blind marking with retry of wrong
 answers, error notebook with 1/3/7-day spaced review, vocabulary

@@ -1,5 +1,17 @@
 # BandMate
 
+## Download
+
+**macOS**
+- [BandMate for Mac (Apple Silicon)](https://github.com/ashley8127/bandmate/releases/download/v0.1.0/BandMate-0.1.0-arm64-mac.zip)
+- [BandMate for Mac (Intel)](https://github.com/ashley8127/bandmate/releases/download/v0.1.0/BandMate-0.1.0-mac.zip)
+
+**Windows**
+- [BandMate for Windows (.exe)](https://github.com/ashley8127/bandmate/releases/download/v0.1.0/BandMate-0.1.0-win-x64.exe)
+- [BandMate for Windows (.zip)](https://github.com/ashley8127/bandmate/releases/download/v0.1.0/BandMate-0.1.0-win.zip)
+
+All versions: [GitHub Releases](https://github.com/ashley8127/bandmate/releases). The app updates itself in-app from Releases and keeps your study data.
+
 IELTS computer-test practice: import tests, Reading/Listening exam simulation with blind marking, Writing AI grading (4 criteria, version 2 comparison), Speaking recording practice (Part 1/2/3), error notebook with 1/3/7-day review, vocabulary export to CozyInk/Anki/Quizlet, and in-app updates from GitHub Releases (ashley8127/bandmate) that keep your study data.
 
 IELTS computer-test practice desktop app (Mac/Windows). Version 0.1:
